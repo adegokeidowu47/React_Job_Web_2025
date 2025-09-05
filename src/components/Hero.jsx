@@ -1,4 +1,3 @@
-
 const Hero = ({title = "Become a React Dev", subtitle = "Find the React job that fits your skills and needs"}) => {
   return (
     <section className="bg-indigo-700 py-20 mb-4">
