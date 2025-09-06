@@ -5,17 +5,19 @@ import {
   RouterProvider} from 'react-router-dom';
 import Homepage from './pages/Homepage';
 import MainLayout from './Layout/MainLayout';
-import JobPage from './pages/JobPage';
+import JobsPage from './pages/JobsPage';
+import JobPage, { jobLoader } from './pages/JobPage';
+import AddJobPage from './pages/AddJobPage';
 import NotFoundPage from './pages/NotFoundPage';
-import AddJob from './pages/AddJob';
 
 const router = createBrowserRouter(
   createRoutesFromElements(
     <Route path='/' element={<MainLayout />}>
       <Route index element={<Homepage />} />
-      <Route path='/jobs' element={<JobPage />} />
+      <Route path='/jobs' element={<JobsPage />} />
+      <Route path='/add-job' element={<AddJobPage />} />
+      <Route path='/jobs/:id' element={<JobPage />} loader={jobLoader} />
       <Route path='/*' element={<NotFoundPage/>} />
-      <Route path='/addjobs' element={<AddJob />} />
     </Route>
 ));
 
